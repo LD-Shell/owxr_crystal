@@ -1,0 +1,57 @@
+# Shrinks large images (e.g. photos uploaded through the CMS) and converts
+# JPG/PNG to WebP, updating the content files that point to them.
+# See .github/scripts/optimize_images.py for the details and thresholds.
+name: Optimize images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/images/**"
+      - ".github/scripts/optimize_images.py"
+      - ".github/workflows/optimize-images.yml"
+  workflow_dispatch: # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+# Never run two at once; a second upload waits for the first run to finish.
+concurrency:
+  group: optimize-images
+  cancel-in-progress: false
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: pip install "Pillow>=10,<12"
+
+      - name: Optimize images
+        run: python .github/scripts/optimize_images.py
+
+      - name: Commit and push
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Optimize uploaded images"
+          # Someone may have saved in the CMS meanwhile: rebase and retry.
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Could not push after 3 attempts." >&2
+          exit 1

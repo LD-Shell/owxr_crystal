@@ -30,6 +30,29 @@ function toLocalDateString(dateStr) {
     return dateStr.includes('T') ? dateStr : dateStr + 'T00:00:00';
 }
 
+// Advisors are picked from the PI list in the CMS (stored as a list), plus an
+// optional advisor from outside the Center. Older entries may be a plain string.
+function advisorText(m) {
+    return [].concat(m.advisor || [], m.other_advisor || []).filter(Boolean).join(' & ');
+}
+
+// Repeating events (e.g. the weekly meeting) are shown only on the calendar,
+// never as their own card: they are sometimes cancelled, and a card would
+// suggest they are definitely happening.
+function isRecurringEvent(item) {
+    return !!item.recurrence && item.recurrence !== 'none';
+}
+
+// A one-off event is "past" once its last day (End Date, or Date) is over.
+function isPastEvent(item) {
+    if (isRecurringEvent(item)) return false;
+    const lastDay = item.end_date || item.date;
+    if (!lastDay) return false;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return new Date(toLocalDateString(lastDay)) < today;
+}
+
 // FORMER MEMBERS: someone is "former" if the CMS toggle is on, or their
 // leaving date has passed (so they move over automatically).
 const isFormerMember = m => m.is_former === true || (!!m.end_date && new Date(m.end_date) <= new Date());
@@ -69,9 +92,9 @@ async function loadTeamContent() {
                 
                 ${!isPI ? `
                     <div class="profile-role" style="font-weight: 700; margin-bottom: 0;">${member.role}</div>
-                    ${member.advisor ? `
+                    ${advisorText(member) ? `
                         <div class="student-advisor">
-                            <span class="advisor-label">Advisor:</span> <span class="advisor-name">${member.advisor}</span>
+                            <span class="advisor-label">Advisor:</span> <span class="advisor-name">${advisorText(member)}</span>
                         </div>` : ''}
                     <p style="font-size: 0.8rem; color: var(--uh-slate); margin-top: 5px; line-height: 1.3;">${member.department || ''}<br>${member.university || ''}</p>
                 ` : ''}
@@ -95,14 +118,14 @@ async function loadTeamContent() {
         groupGrid.innerHTML = groupMembers.map(s => `
             <div class="student-card">
                 <div class="student-img-container">
-                    <img src="${s.image || 'public/images/default-placeholder.jpg'}" class="student-img" alt="${s.name}" loading="lazy">
+                    <img src="${s.image || PLACEHOLDER_IMG_HUMAN}" class="student-img" alt="${s.name}" loading="lazy">
                 </div>
                 <div class="student-info">
                     <div class="student-name">${s.name}</div>
                     <div class="student-role">${s.role}</div>
-                    ${s.advisor ? `
+                    ${advisorText(s) ? `
                         <div class="student-advisor">
-                            <span class="advisor-label">Advisor:</span> <span class="advisor-name">${s.advisor}</span>
+                            <span class="advisor-label">Advisor:</span> <span class="advisor-name">${advisorText(s)}</span>
                         </div>
                     ` : ''}
                     <div class="student-bio">${s.bio || ''}</div>
@@ -126,14 +149,14 @@ async function loadTeamContent() {
             return `
             <div class="student-card former-card">
                 <div class="student-img-container">
-                    <img src="${s.image || 'public/images/default-placeholder.jpg'}" class="student-img" alt="${s.name}" loading="lazy">
+                    <img src="${s.image || PLACEHOLDER_IMG_HUMAN}" class="student-img" alt="${s.name}" loading="lazy">
                 </div>
                 <div class="student-info">
                     <div class="student-name">${s.name}</div>
                     <div class="student-role">${s.role || ''}${leftYear ? ` &middot; ${leftYear}` : ''}</div>
-                    ${s.advisor ? `
+                    ${advisorText(s) ? `
                         <div class="student-advisor">
-                            <span class="advisor-label">Advisor:</span> <span class="advisor-name">${s.advisor}</span>
+                            <span class="advisor-label">Advisor:</span> <span class="advisor-name">${advisorText(s)}</span>
                         </div>
                     ` : ''}
                     ${s.current_position ? `<div class="former-position"><span class="advisor-label">Now:</span> ${s.current_position}</div>` : ''}
@@ -160,11 +183,21 @@ async function loadEventsContent() {
     const eventsGrid = document.getElementById('events-grid');
     if (eventsGrid) {
         const sortedEvents = eventsData.sort((a, b) => new Date(a.date) - new Date(b.date));
-        if (sortedEvents.length === 0) {
+        const upcomingEvents = sortedEvents.filter(item => !isRecurringEvent(item) && !isPastEvent(item));
+        const pastEvents = sortedEvents.filter(isPastEvent).reverse(); // most recent first
+
+        if (upcomingEvents.length === 0) {
             eventsGrid.innerHTML = `<p class="empty-state-msg">No upcoming events scheduled.</p>`;
         } else {
-            eventsGrid.innerHTML = sortedEvents.map(item => createCardHtml(item, 'events')).join('');
+            eventsGrid.innerHTML = upcomingEvents.map(item => createCardHtml(item, 'events')).join('');
         }
+
+        // PAST EVENTS (hidden when there are none or it's switched off in the CMS)
+        const pastSection = document.getElementById('past-events-section');
+        const pastGrid = document.getElementById('past-events-grid');
+        const showPast = rawEvents.show_past_events !== false && pastEvents.length > 0;
+        if (pastSection) pastSection.style.display = showPast ? '' : 'none';
+        if (pastGrid) pastGrid.innerHTML = showPast ? pastEvents.map(item => createCardHtml(item, 'events')).join('') : '';
     }
 }
 
@@ -913,7 +946,7 @@ async function loadHomePageContent() {
         const today = new Date();
         today.setHours(0,0,0,0);
         const futureEvents = eventsData
-            .filter(e => new Date(toLocalDateString(e.date)) >= today)
+            .filter(e => !isRecurringEvent(e) && new Date(toLocalDateString(e.date)) >= today)
             // Soonest first, so the 4 shown are the next 4 coming up.
             .sort((a, b) => new Date(toLocalDateString(a.date)) - new Date(toLocalDateString(b.date)))
             .slice(0, 4);
