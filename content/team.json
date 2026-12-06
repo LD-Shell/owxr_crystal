@@ -129,7 +129,9 @@
       "name": "Arshia Nosrati",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Jeffrey D. Rimer",
+      "advisor": [
+        "Dr. Jeffrey D. Rimer"
+      ],
       "bio": "Research: Polymorphism control.",
       "image": "public/images/arshia_nosrati.jpg"
     },
@@ -138,16 +140,21 @@
       "name": "Emeka Victor Ojukwu",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Jeffrey D. Rimer & Dr. Jacintha Conrad",
+      "advisor": [
+        "Dr. Jeffrey D. Rimer"
+      ],
       "bio": "Research: Dissolution of calcite using molecular modifiers; Calcite, dissolution, modifiers, microfluidics, & mineral scale.",
-      "image": "public/images/emeka_ojukwu.jpg"
+      "image": "public/images/emeka_ojukwu.jpg",
+      "other_advisor": "Dr. Jacintha Conrad"
     },
     {
       "id": "julia_sabadini",
       "name": "Julia Bonesso Sabadini",
       "is_pi": false,
       "role": "Postdoctoral Fellow",
-      "advisor": "Dr. Alamgir Karim",
+      "advisor": [
+        "Dr. Alamgir Karim"
+      ],
       "bio": "Research: Polyelectrolyte, Complex Coacervade, Encapsulation Platform.",
       "image": "public/images/julia_sabadini.webp"
     },
@@ -156,7 +163,9 @@
       "name": "Melissa Ariza Gonzalez",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. T. Randall Lee",
+      "advisor": [
+        "Dr. T. Randall Lee"
+      ],
       "bio": "Research: Nanoparticles as Modulators for Crystal Polymorphism.",
       "image": "public/images/melissa_gonzalez.jpg"
     },
@@ -165,7 +174,10 @@
       "name": "David Adediran Ajala",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Jeffrey D. Rimer & Dr. Jeremy C. Palmer",
+      "advisor": [
+        "Dr. Jeffrey D. Rimer",
+        "Dr. Jeremy C. Palmer"
+      ],
       "bio": "Research: New Paradigms to Control Nonclassical Crystallization.",
       "image": "public/images/david_ajala.jpg"
     },
@@ -174,7 +186,9 @@
       "name": "Isaac Oppong Yeboah",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Francisco C. Robles Hernandez",
+      "advisor": [
+        "Dr. Francisco C. Robles Hernandez"
+      ],
       "bio": "Research: Single-layered Co-Doped TiO2 nanotubes: Crystallization, Morphology Tuning and Application.",
       "image": "public/images/isaac_yeboah.webp"
     },
@@ -183,7 +197,9 @@
       "name": "Menghui Yao",
       "is_pi": false,
       "role": "Postdoctoral Fellow",
-      "advisor": "Dr. Jeffrey D. Rimer",
+      "advisor": [
+        "Dr. Jeffrey D. Rimer"
+      ],
       "bio": "Research: Pharmaceutical polymorphism, Selective crystallization, Crystal growth.",
       "image": "public/images/menghui_yao.jpg"
     },
@@ -192,7 +208,9 @@
       "name": "Muhammad Osman Khalid",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Jeffrey D. Rimer",
+      "advisor": [
+        "Dr. Jeffrey D. Rimer"
+      ],
       "bio": "Research: Crystallization, biomineralization, brushite, cholesterol.",
       "image": "public/images/muhammad_khalid.jpg"
     },
@@ -201,7 +219,10 @@
       "name": "Hariharan Annadurai",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Peter G. Vekilov & Dr. Jeremy C. Palmer",
+      "advisor": [
+        "Dr. Peter G. Vekilov",
+        "Dr. Jeremy C. Palmer"
+      ],
       "bio": "Research: Modeling Inhibition of β‐Hematin Crystals.",
       "image": "public/images/hariharan_annadurai.jpg"
     },
@@ -210,7 +231,9 @@
       "name": "Supawitch Hoijang",
       "is_pi": false,
       "role": "Postdoctoral Fellow",
-      "advisor": "Dr. T. Randall Lee",
+      "advisor": [
+        "Dr. T. Randall Lee"
+      ],
       "bio": "Research: Metal Oxide-Based Nanoparticles as Nucleation Templates.",
       "image": "public/images/supawitch_hoijang.jpg"
     },
@@ -219,7 +242,9 @@
       "name": "Si Li",
       "is_pi": false,
       "role": "Postdoctoral Fellow",
-      "advisor": "Dr. Jeffrey D. Rimer",
+      "advisor": [
+        "Dr. Jeffrey D. Rimer"
+      ],
       "bio": "Research: Crystal engineering, pathological crystallization, biomineralization, crystal growth, polymorph control.",
       "image": "public/images/si_li.webp"
     },
@@ -228,7 +253,9 @@
       "name": "Dang Buu Tran",
       "is_pi": false,
       "role": "Postdoctoral Fellow",
-      "advisor": "Dr. T. Randall Lee",
+      "advisor": [
+        "Dr. T. Randall Lee"
+      ],
       "bio": "Research: glycine, polymorph, layered double hydroxides, template, 2D materials.",
       "image": "public/images/dang_buu_tran.jpg"
     },
@@ -237,7 +264,9 @@
       "name": "Vraj Piyush Chauhan",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Jeffrey D. Rimer",
+      "advisor": [
+        "Dr. Jeffrey D. Rimer"
+      ],
       "bio": "Research: Biomaterials, Pathological Crystallization, Microfluidics, Surface Characterization.",
       "image": "public/images/vraj_chauhan.webp"
     },
@@ -246,7 +275,9 @@
       "name": "Shivraj Bhagwatrao Kotkar",
       "is_pi": false,
       "role": "Postdoctoral Fellow",
-      "advisor": "Dr. Jeremy C. Palmer",
+      "advisor": [
+        "Dr. Jeremy C. Palmer"
+      ],
       "bio": "Research: Colloidal Crystallization, Molecular simulations.",
       "image": "public/images/shivraj_kotkar.jpg"
     },
@@ -255,7 +286,9 @@
       "name": "Ramtin Yarinia",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. T. Randall Lee",
+      "advisor": [
+        "Dr. T. Randall Lee"
+      ],
       "bio": "Research: Crystallization on Nanomaterial Interfaces.",
       "image": "public/images/ramtin_yarinia.jpg"
     },
@@ -263,8 +296,10 @@
       "id": "rohith_pulluri",
       "name": "Rohith Pulluri",
       "is_pi": false,
-      "role": "PhD Student",
-      "advisor": "Dr. Peter G. Vekilov",
+      "role": "Graduate Student",
+      "advisor": [
+        "Dr. Peter G. Vekilov"
+      ],
       "bio": "Project: Polymorphism in organic crystallization.",
       "image": "public/images/rohith_pulluri.jpg"
     },
@@ -273,7 +308,9 @@
       "name": "Denise Torres Avalos",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Francisco C. Robles Hernandez",
+      "advisor": [
+        "Dr. Francisco C. Robles Hernandez"
+      ],
       "bio": "Research: Advanced Characterization of Memristor Devices.",
       "image": "public/images/denise_torres.jpg"
     },
@@ -282,7 +319,9 @@
       "name": "Ayush Gupta",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Gul Zerze",
+      "advisor": [
+        "Dr. Gul Zerze"
+      ],
       "bio": "Research: Understanding Cholesterol Cluster Formation Using Molecular Simulations.",
       "image": "public/images/ayush_gupta.jpg"
     },
@@ -291,7 +330,10 @@
       "name": "Alejandro C. Veliz",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Peter G. Vekilov & Dr. Gul Zerze",
+      "advisor": [
+        "Dr. Peter G. Vekilov",
+        "Dr. Gul Zerze"
+      ],
       "bio": "Research: Prediction of crystal polymorphic forms.",
       "image": "public/images/alejandro_veliz.jpg"
     },
@@ -300,7 +342,10 @@
       "name": "Abrar Zadeed Ahmed",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Alamgir Karim & Dr. Jeffrey D. Rimer",
+      "advisor": [
+        "Dr. Alamgir Karim",
+        "Dr. Jeffrey D. Rimer"
+      ],
       "bio": "Research: Coacervate aided Biocrystallization; Biomineralization.",
       "image": "public/images/abrar_ahmed.jpg"
     },
@@ -309,7 +354,10 @@
       "name": "Manasa Yerragunta",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Peter G. Vekilov & Dr. Jeffrey D. Rimer",
+      "advisor": [
+        "Dr. Peter G. Vekilov",
+        "Dr. Jeffrey D. Rimer"
+      ],
       "bio": "Research: Organic Crystallization: Molecular Mechanisms & Polymorph Control.",
       "image": "public/images/manasa_yerragunta.webp"
     },
@@ -318,7 +366,9 @@
       "name": "Amir Kashkooli",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Alamgir Karim",
+      "advisor": [
+        "Dr. Alamgir Karim"
+      ],
       "bio": "Research: Polyelectrolyte Complexes.",
       "image": "public/images/amir_kashkooli.jpg"
     },
@@ -327,7 +377,10 @@
       "name": "Saniya Zafar",
       "is_pi": false,
       "role": "Graduate Student",
-      "advisor": "Dr. Alamgir Karim & Dr. Jeffrey D. Rimer",
+      "advisor": [
+        "Dr. Alamgir Karim",
+        "Dr. Jeffrey D. Rimer"
+      ],
       "bio": "Research: Investigating polyelectrolyte-based complex coacervate as tunable, confined microenvironment.",
       "image": "public/images/saniya_zafar.jpg"
     },
@@ -337,7 +390,9 @@
       "name": "Olanrewaju Daramola",
       "role": "Graduate Student",
       "image": "/public/images/2023_passport.jpg",
-      "advisor": "Dr. Jeremy C. Palmer",
+      "advisor": [
+        "Dr. Jeremy C. Palmer"
+      ],
       "bio": "Research: molecular simulations, self-assembly, nucleation, polymorphism. "
     },
     {
@@ -345,7 +400,9 @@
       "id": "Mahi_Islam",
       "name": "Mahidul Islam",
       "role": "Graduate Student",
-      "advisor": "Dr. Fancisco H. Robles Hernandez",
+      "advisor": [
+        "Dr. Francisco C. Robles Hernandez"
+      ],
       "title_detail": "",
       "bio": "Research: Continuous-Flow Chemistry, Nanoparticle Synthesis, Medium- and High-Entropy Alloys, Memristor Characterization, Neuromorphic Computing.",
       "image": "/public/images/self_islam.jpeg"
@@ -354,8 +411,10 @@
       "is_pi": false,
       "id": "ruwanthi_Amarsekara",
       "name": "Ruwanthi Amarasekara",
-      "role": "Graduate Student ",
-      "advisor": "Dr. Jeffrey D. Rimer",
+      "role": "Graduate Student",
+      "advisor": [
+        "Dr. Jeffrey D. Rimer"
+      ],
       "bio": "Research: Self-Assembled Monolayers Crystallization Templates",
       "image": "/public/images/ruwanthi.jpeg"
     },
@@ -363,7 +422,9 @@
       "is_pi": false,
       "id": "Dilshan_Kumarage",
       "bio": "Research: Effect of templates on acetaminophen crystallization",
-      "advisor": "Dr. Jeffrey D. Rimer",
+      "advisor": [
+        "Dr. Jeffrey D. Rimer"
+      ],
       "name": "Dilshan Y. Kumarage",
       "image": "/public/images/headshot.jpeg",
       "role": "Graduate Student"

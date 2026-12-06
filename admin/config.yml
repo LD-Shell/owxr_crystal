@@ -48,12 +48,12 @@ collections:
             fields:
               - {label: "Name", name: "name", widget: "string"}
               - {label: "Role", name: "role", widget: "string"}
-              - {label: "Image", name: "image", widget: "image", hint: "⚠️ Max 100KB"}
-              - {label: "Company Icon", name: "company_icon", widget: "image", required: false, hint: "⚠️ Max 100KB"}
-              - {label: "Company Icon 2", name: "company_icon_2", widget: "image", required: false, hint: "⚠️ Max 100KB"}
-              - {label: "Company Icon 3", name: "company_icon_3", widget: "image", required: false, hint: "⚠️ Max 100KB"}
+              - {label: "Image", name: "image", widget: "image", hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
+              - {label: "Company Icon", name: "company_icon", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
+              - {label: "Company Icon 2", name: "company_icon_2", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
+              - {label: "Company Icon 3", name: "company_icon_3", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
           
-          - {label: "Advisory Group Photo", name: "advisory_group_image", widget: "image", required: false, hint: "⚠️ Max 100KB"}
+          - {label: "Advisory Group Photo", name: "advisory_group_image", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
 
   # =========================================
   # 2. PAGE CONTENT (Home, Research)
@@ -75,14 +75,14 @@ collections:
                 name: "slides"
                 widget: "list"
                 fields:
-                  - {label: "Image", name: "image", widget: "image", hint: "⚠️ Max 100KB"}
+                  - {label: "Image", name: "image", widget: "image", hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                   - {label: "Alt Text", name: "alt", widget: "string"}
               - label: "Director Section"
                 name: "director"
                 widget: "object"
                 fields:
-                  - {label: "Photo", name: "photo", widget: "image", hint: "⚠️ Max 100KB"}
-                  - {label: "Signature", name: "signature", widget: "image", required: false, hint: "⚠️ Max 100KB"}
+                  - {label: "Photo", name: "photo", widget: "image", hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
+                  - {label: "Signature", name: "signature", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                   - {label: "Message", name: "message", widget: "text"}
                   - {label: "Name", name: "name", widget: "string"}
                   - {label: "Role", name: "role", widget: "string"}
@@ -94,13 +94,13 @@ collections:
               - {label: "Number", name: "number", widget: "string"}
               - {label: "Title", name: "title", widget: "string"}
               - {label: "Description", name: "description", widget: "markdown"}
-              - {label: "Image", name: "image", widget: "image", required: false, hint: "⚠️ Max 100KB"}
+              - {label: "Image", name: "image", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
               - label: "Gallery Images"
                 name: "gallery"
                 widget: "list"
                 required: false
                 fields: 
-                  - {label: "Media File", name: "src", widget: "image", hint: "⚠️ Max 100KB"}
+                  - {label: "Media File", name: "src", widget: "image", hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                   - {label: "Caption", name: "caption", widget: "string", required: false}
               - {label: "Associated Faculty (Comma Separated)", name: "faculty", widget: "string", required: false}
               - {label: "Tags", name: "tags", widget: "list", required: false}
@@ -127,13 +127,14 @@ collections:
               - {label: "Former Member?", name: "is_former", widget: "boolean", default: false, required: false, hint: "Turn on when this person has left. They move from the current team lists to the Former Students section."}
               - {label: "Leaving Date", name: "end_date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "", required: false, hint: "Optional. Once this date has passed, the person moves to Former Students automatically, even if the toggle above is off. The year is shown on their card."}
               - {label: "Current Position", name: "current_position", widget: "string", required: false, hint: "Optional. Where they are now, e.g. 'Scientist at Dow'. Only shown in Former Students."}
-              - {label: "Role", name: "role", widget: "string"}
-              - {label: "Advisor", name: "advisor", widget: "string", required: false}
+              - {label: "Role", name: "role", widget: "select", options: ["Center Director & PI", "Co-Principal Investigator", "Postdoctoral Fellow", "Graduate Student"]}
+              - {label: "Advisor(s)", name: "advisor", widget: "select", multiple: true, required: false, options: ["Dr. Jeffrey D. Rimer", "Dr. Peter G. Vekilov", "Dr. Alamgir Karim", "Dr. T. Randall Lee", "Dr. Jeremy C. Palmer", "Dr. Gul Zerze", "Dr. Francisco C. Robles Hernandez"], hint: "Pick one or more Center PIs. If a new PI joins, add their name to this list in admin/config.yml."}
+              - {label: "Other Advisor (outside the Center)", name: "other_advisor", widget: "string", required: false, hint: "e.g. 'Dr. Jacintha Conrad'. Shown after the advisors above."}
               - {label: "Title Detail", name: "title_detail", widget: "text", required: false}
               - {label: "Department", name: "department", widget: "string", required: false}
               - {label: "University", name: "university", widget: "string", required: false}
               - {label: "Bio", name: "bio", widget: "text", required: false}
-              - {label: "Image", name: "image", widget: "image", required: false, hint: "⚠️ Max 100KB"}
+              - {label: "Image", name: "image", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
               - {label: "Tags", name: "tags", widget: "list", required: false}
               - {label: "Email", name: "email", widget: "string", required: false}
               - {label: "Lab Website", name: "website", widget: "string", required: false}
@@ -151,7 +152,7 @@ collections:
               - {label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD"}
               - {label: "Title", name: "title", widget: "string"}
               - {label: "Preview", name: "preview", widget: "text"}
-              - {label: "Thumbnail", name: "image", widget: "image", required: false, hint: "⚠️ Max 100KB"}
+              - {label: "Thumbnail", name: "image", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
               - {label: "External Link", name: "link", widget: "string", required: false}
               - label: "Article Body"
                 name: "body"
@@ -160,7 +161,7 @@ collections:
                 fields:
                   - {label: "Full Title", name: "full_title", widget: "string", required: false}
                   - {label: "Category", name: "category", widget: "string", required: false}
-                  - {label: "Main Image", name: "image", widget: "image", required: false, hint: "⚠️ Max 100KB"}
+                  - {label: "Main Image", name: "image", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                   - {label: "Image Caption", name: "image_caption", widget: "string", required: false}
                   - {label: "Lead Text", name: "lead_text", widget: "text", required: false}
                   - label: "Content Blocks"
@@ -178,7 +179,7 @@ collections:
                         name: "image"
                         widget: "object"
                         fields:
-                          - {label: "Image", name: "src", widget: "image", hint: "⚠️ Max 100KB"}
+                          - {label: "Image", name: "src", widget: "image", hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                           - {label: "Caption", name: "caption", widget: "string", required: false}
 
                       - label: "Image Row (Side-by-Side)"
@@ -189,7 +190,7 @@ collections:
                             name: "items"
                             widget: "list"
                             fields:
-                              - {label: "Image", name: "src", widget: "image", hint: "⚠️ Max 100KB"}
+                              - {label: "Image", name: "src", widget: "image", hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                               - {label: "Caption", name: "caption", widget: "string", required: false}
 
                       - label: "People Grid"
@@ -205,7 +206,7 @@ collections:
                             fields:
                               - {label: "Name", name: "name", widget: "string"}
                               - {label: "Role", name: "role", widget: "string"}
-                              - {label: "Photo", name: "image", widget: "image", required: false, hint: "⚠️ Max 100KB"}
+                              - {label: "Photo", name: "image", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                               - {label: "Video", name: "video", widget: "file", required: false, hint: "⚠️ Uploading video files slows down the site! Please use a Link if possible."}
                               - {label: "Caption", name: "caption", widget: "text", required: false}
 
@@ -214,7 +215,7 @@ collections:
                         widget: "object"
                         fields:
                           - {label: "Video File or URL", name: "src", widget: "file", hint: "⚠️ Uploading video files slows down the site! We strongly recommend pasting a YouTube/Vimeo link instead."}
-                          - {label: "Poster Image", name: "poster", widget: "image", required: false, hint: "⚠️ Max 100KB"}
+                          - {label: "Poster Image", name: "poster", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                           - {label: "Caption", name: "caption", widget: "string", required: false}
 
                       - label: "Section Header"
@@ -241,12 +242,14 @@ collections:
         label: "Events Calendar"
         file: "content/events.json"
         fields:
+          - {label: "Show Past Events Section", name: "show_past_events", widget: "boolean", default: true, required: false, hint: "Events whose date (or End Date) has passed move to a Past Events list below the upcoming ones. Turn off to hide that list."}
           - label: "Events List"
             name: "events_list"
             widget: "list"
             fields:
               - {label: "ID", name: "id", widget: "string"}
               - {label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD"}
+              - {label: "End Date", name: "end_date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "", required: false, hint: "Optional, for events that run several days (e.g. a summer school). The event stays under Upcoming until this day is over. Repeating events never move to Past."}
               - {label: "Time", name: "time", widget: "string", required: false}
               - {label: "Location", name: "location", widget: "string", required: false}
               - {label: "Title", name: "title", widget: "string"}
@@ -261,7 +264,7 @@ collections:
                 fields:
                   - {label: "Full Title", name: "full_title", widget: "string", required: false}
                   - {label: "Category", name: "category", widget: "string", required: false}
-                  - {label: "Main Image", name: "image", widget: "image", required: false, hint: "⚠️ Max 100KB"}
+                  - {label: "Main Image", name: "image", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                   - {label: "Image Caption", name: "image_caption", widget: "string", required: false}
                   - {label: "Lead Text", name: "lead_text", widget: "text", required: false}
                   - label: "Content Blocks"
@@ -278,7 +281,7 @@ collections:
                         name: "image"
                         widget: "object"
                         fields:
-                          - {label: "Image", name: "src", widget: "image", hint: "⚠️ Max 100KB"}
+                          - {label: "Image", name: "src", widget: "image", hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                           - {label: "Caption", name: "caption", widget: "string", required: false}
                       - label: "Image Row"
                         name: "image_row"
@@ -288,7 +291,7 @@ collections:
                             name: "items"
                             widget: "list"
                             fields:
-                              - {label: "Image", name: "src", widget: "image", hint: "⚠️ Max 100KB"}
+                              - {label: "Image", name: "src", widget: "image", hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                               - {label: "Caption", name: "caption", widget: "string", required: false}
                       - label: "People Grid"
                         name: "people_grid"
@@ -302,7 +305,7 @@ collections:
                             fields:
                               - {label: "Name", name: "name", widget: "string"}
                               - {label: "Role", name: "role", widget: "string"}
-                              - {label: "Photo", name: "image", widget: "image", required: false, hint: "⚠️ Max 100KB"}
+                              - {label: "Photo", name: "image", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                       - label: "Details Box"
                         name: "highlight_box"
                         widget: "object"
@@ -322,7 +325,7 @@ collections:
               - {label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD"}
               - {label: "Title", name: "title", widget: "string"}
               - {label: "Preview", name: "preview", widget: "text"}
-              - {label: "Thumbnail", name: "image", widget: "image", required: false, hint: "⚠️ Max 100KB"}
+              - {label: "Thumbnail", name: "image", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
               - {label: "External Link", name: "link", widget: "string", required: false}
               - {label: "Tags", name: "tags", widget: "list", required: false}
               - label: "Body"
@@ -332,7 +335,7 @@ collections:
                 fields:
                   - {label: "Full Title", name: "full_title", widget: "string", required: false}
                   - {label: "Category", name: "category", widget: "string", required: false}
-                  - {label: "Main Image", name: "image", widget: "image", required: false, hint: "⚠️ Max 100KB"}
+                  - {label: "Main Image", name: "image", widget: "image", required: false, hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                   - {label: "Image Caption", name: "image_caption", widget: "string", required: false}
                   - {label: "Lead Text", name: "lead_text", widget: "text", required: false}
                   - label: "Content Blocks"
@@ -349,7 +352,7 @@ collections:
                         name: "image"
                         widget: "object"
                         fields:
-                          - {label: "Image", name: "src", widget: "image", hint: "⚠️ Max 100KB"}
+                          - {label: "Image", name: "src", widget: "image", hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                           - {label: "Caption", name: "caption", widget: "string", required: false}
                       - label: "Image Row"
                         name: "image_row"
@@ -359,7 +362,7 @@ collections:
                             name: "items"
                             widget: "list"
                             fields:
-                              - {label: "Image", name: "src", widget: "image", hint: "⚠️ Max 100KB"}
+                              - {label: "Image", name: "src", widget: "image", hint: "Large JPG/PNG images are automatically shrunk and converted to WebP a minute or two after saving."}
                               - {label: "Caption", name: "caption", widget: "string", required: false}
                       - label: "Video"
                         name: "video"
