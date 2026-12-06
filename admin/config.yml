@@ -115,13 +115,18 @@ collections:
         label: "Team Members"
         file: "content/team.json"
         fields:
+          - {label: "Show Former Students Section", name: "show_former", widget: "boolean", default: true, required: false, hint: "Turn off to hide the Former Students section and its menu link. It is also hidden automatically when nobody is marked as former."}
+          - {label: "Former Students Heading", name: "former_heading", widget: "string", default: "Former Students", required: false}
           - label: "Members"
-            name: "members" 
+            name: "members"
             widget: "list"
             fields:
               - {label: "ID", name: "id", widget: "string"}
               - {label: "Name", name: "name", widget: "string"}
               - {label: "Is PI?", name: "is_pi", widget: "boolean", default: false}
+              - {label: "Former Member?", name: "is_former", widget: "boolean", default: false, required: false, hint: "Turn on when this person has left. They move from the current team lists to the Former Students section."}
+              - {label: "Leaving Date", name: "end_date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "", required: false, hint: "Optional. Once this date has passed, the person moves to Former Students automatically, even if the toggle above is off. The year is shown on their card."}
+              - {label: "Current Position", name: "current_position", widget: "string", required: false, hint: "Optional. Where they are now, e.g. 'Scientist at Dow'. Only shown in Former Students."}
               - {label: "Role", name: "role", widget: "string"}
               - {label: "Advisor", name: "advisor", widget: "string", required: false}
               - {label: "Title Detail", name: "title_detail", widget: "text", required: false}
