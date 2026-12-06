@@ -81,7 +81,7 @@ async function loadTeamContent() {
 
     const renderMembers = (members, isPI) => members.map(member => `
         <div class="profile-card">
-            ${member.image ? `<div class="profile-img-container"><img src="${member.image}" alt="${member.name}" class="profile-img" loading="lazy"></div>` : ''}
+            <div class="profile-img-container"><img src="${member.image || PLACEHOLDER_IMG_HUMAN}" alt="${member.name}" class="profile-img${member.image ? '' : ' placeholder-photo'}" loading="lazy"></div>
             <div class="profile-info">
                 <h4 class="profile-name">${member.name}</h4>
                 
@@ -424,7 +424,8 @@ function createCardHtml(item, type) {
     if (type === 'events' && item.time) metaDisplay += ` | ${item.time}`;
     if (type === 'outreach' && item.tags && item.tags.length) metaDisplay = item.tags[0];
 
-    const categoryLabel = item.category || (item.tags && item.tags.length > 0 ? item.tags[0] : 'Update');
+    // The CMS stores the Category under the article body; fall back to the first tag, else show none.
+    const categoryLabel = item.category || (item.body && item.body.category) || (item.tags && item.tags.length > 0 ? item.tags[0] : '');
 
     // Fall back to the article body's image when no thumbnail is set.
     const cardImage = item.image || (item.body && item.body.image);
@@ -443,7 +444,7 @@ function createCardHtml(item, type) {
             <div class="news-content">
                 <div class="news-meta">
                     <i class="far fa-${config.icon}"></i> ${metaDisplay}
-                    <span style="margin:0 5px; opacity:0.5;">|</span> ${categoryLabel}
+                    ${categoryLabel ? `<span style="margin:0 5px; opacity:0.5;">|</span> ${categoryLabel}` : ''}
                 </div>
                 <h3 class="news-title">${item.title}</h3>
                 <p class="news-excerpt">${item.preview}</p>
