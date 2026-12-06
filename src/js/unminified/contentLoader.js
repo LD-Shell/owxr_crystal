@@ -80,7 +80,7 @@ async function loadTeamContent() {
                 <h4 class="profile-name">${member.name}</h4>
                 
                 ${/* USE CSS CLASS */ ''}
-                ${isPI && (member.role || '').includes('Center Director') ? `<div class="profile-role pi-director-label">${member.role}</div>` : ''}
+                ${isPI && member.role === 'Center Director' ? `<div class="profile-role pi-director-label">${member.role}</div>` : ''}
                 
                 ${isPI && member.title_detail ? `<p class="pi-title-detail">${member.title_detail.replace(/\n/g, '<br>')}</p>` : ''}
                 
