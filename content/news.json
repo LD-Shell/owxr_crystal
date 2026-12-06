@@ -5,7 +5,7 @@
       "date": "2026-02-01",
       "title": "Welch Summer School 2026 Inspires Next Generation of Scientists Through Hands-On Research",
       "preview": "",
-      "image": "/public/images/summerschool1.jpg",
+      "image": "/public/images/summerschool1.webp",
       "body": {
         "full_title": "",
         "category": "Education & Outreach",
@@ -31,7 +31,7 @@
           },
           {
             "type": "image",
-            "src": "/public/images/summerschool2.jpg"
+            "src": "/public/images/summerschool2.webp"
           },
           {
             "type": "text",
@@ -51,7 +51,7 @@
           },
           {
             "type": "image",
-            "src": "/public/images/summerschool3.png"
+            "src": "/public/images/summerschool3.webp"
           },
           {
             "type": "text",
@@ -369,7 +369,7 @@
             "content": "As crystallization science continues to play a central role in addressing challenges across multiple disciplines, the annual symposium remains an important platform for exchanging ideas, building partnerships, and inspiring the next generation of scientific innovation."
           }
         ],
-        "image": "/public/images/picture2.jpg",
+        "image": "/public/images/picture2.webp",
         "image_caption": "The symposium was attended by the Welch Center’s PIs, members of the industrial advisory board, and the Welch Foundation President, Dr. Adam Kuspa"
       },
       "link": ""
