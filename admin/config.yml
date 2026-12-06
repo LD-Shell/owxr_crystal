@@ -249,14 +249,14 @@ collections:
             fields:
               - {label: "ID", name: "id", widget: "string"}
               - {label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD"}
-              - {label: "End Date", name: "end_date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "", required: false, hint: "Optional, for events that run several days (e.g. a summer school). The event stays under Upcoming until this day is over. Repeating events never move to Past."}
+              - {label: "End Date", name: "end_date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "", required: false, hint: "Optional, for events that run several days (e.g. a summer school). The event stays under Upcoming until this day is over."}
               - {label: "Time", name: "time", widget: "string", required: false}
               - {label: "Location", name: "location", widget: "string", required: false}
               - {label: "Title", name: "title", widget: "string"}
               - {label: "Preview", name: "preview", widget: "text"}
               - {label: "External Link", name: "link", widget: "string", required: false}
               - {label: "Tags", name: "tags", widget: "list", required: false}
-              - {label: "Recurrence", name: "recurrence", widget: "select", options: ["none", "weekly", "monthly", "yearly"], default: "none", required: false}
+              - {label: "Recurrence", name: "recurrence", widget: "select", options: ["none", "weekly", "monthly", "yearly"], default: "none", required: false, hint: "Repeating events appear only on the calendar, not as Upcoming/Past cards, since they are sometimes cancelled."}
               - label: "Event Details Body"
                 name: "body"
                 widget: "object"

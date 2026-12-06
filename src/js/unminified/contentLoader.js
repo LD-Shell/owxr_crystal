@@ -36,10 +36,16 @@ function advisorText(m) {
     return [].concat(m.advisor || [], m.other_advisor || []).filter(Boolean).join(' & ');
 }
 
-// An event is "past" once its last day (End Date, or Date) is over.
-// Repeating events always stay upcoming.
+// Repeating events (e.g. the weekly meeting) are shown only on the calendar,
+// never as their own card: they are sometimes cancelled, and a card would
+// suggest they are definitely happening.
+function isRecurringEvent(item) {
+    return !!item.recurrence && item.recurrence !== 'none';
+}
+
+// A one-off event is "past" once its last day (End Date, or Date) is over.
 function isPastEvent(item) {
-    if (item.recurrence && item.recurrence !== 'none') return false;
+    if (isRecurringEvent(item)) return false;
     const lastDay = item.end_date || item.date;
     if (!lastDay) return false;
     const today = new Date();
@@ -177,7 +183,7 @@ async function loadEventsContent() {
     const eventsGrid = document.getElementById('events-grid');
     if (eventsGrid) {
         const sortedEvents = eventsData.sort((a, b) => new Date(a.date) - new Date(b.date));
-        const upcomingEvents = sortedEvents.filter(item => !isPastEvent(item));
+        const upcomingEvents = sortedEvents.filter(item => !isRecurringEvent(item) && !isPastEvent(item));
         const pastEvents = sortedEvents.filter(isPastEvent).reverse(); // most recent first
 
         if (upcomingEvents.length === 0) {
@@ -940,7 +946,7 @@ async function loadHomePageContent() {
         const today = new Date();
         today.setHours(0,0,0,0);
         const futureEvents = eventsData
-            .filter(e => new Date(toLocalDateString(e.date)) >= today)
+            .filter(e => !isRecurringEvent(e) && new Date(toLocalDateString(e.date)) >= today)
             // Soonest first, so the 4 shown are the next 4 coming up.
             .sort((a, b) => new Date(toLocalDateString(a.date)) - new Date(toLocalDateString(b.date)))
             .slice(0, 4);
